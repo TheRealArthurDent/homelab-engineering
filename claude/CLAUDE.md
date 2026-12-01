@@ -23,13 +23,19 @@ backups. An app change that needs any of these is a change in two repos; see the
 ## Hosts
 
 Production hosts and the test host are listed in `~/.claude/hooks/hosts.json` (source: homelab-engineering's
-`claude/hooks/hosts.json`). The guard hook blocks ansible, ssh, scp and rsync against production, ansible without
-`--limit`, pushes to `main`, force pushes, merges, and reading or committing secrets. Don't work around a block; hand
-the user the command or propose the change.
+`claude/hooks/hosts.json`). The guard hook blocks ansible, ssh, scp and rsync against production, ssh, scp and rsync
+to the test host (it is reached through Ansible only), ansible without `--limit`, pushes to `main`, force pushes,
+merges, and reading or committing secrets. Don't work around a block; hand the user the command or propose the change.
 
 The Pis are reachable only from the home network. In a cloud session, don't probe the LAN: rollouts to the test Pi and
 to production are commands you hand the user, test host first (`--check --diff`, real run, second run with
 `changed=0`).
+
+On the test host itself (a session on testbench, user `claude`), testbench is your control node: run the playbooks of
+the repos yourself, always with `--limit testbench` (`--check --diff`, real run, second run with `changed=0`).
+Production stays the user's: testbench holds no keys and no KeePass databases for it. The secret files come from
+infrastructure's `secrets.yaml`, which the user runs from the dev machine; if a playbook stops because one is missing,
+ask the user to run it.
 
 ## Working across repos
 
