@@ -11,7 +11,7 @@ changing anything there. This file only covers what spans repos.
 | Repo | What | Runs on |
 | --- | --- | --- |
 | `infrastructure` | Host setup, Docker, nginx reverse proxy, Pi-hole, unbound, certificates, secrets (KeePass → `.env`), restic backups, monitoring | all Pis |
-| `smart-home` | ioBroker, deCONZ, Mosquitto, InfluxDB, Telegraf, Grafana | raspi |
+| `smart-home` | Home Assistant, ioBroker, deCONZ, Mosquitto, InfluxDB, Telegraf, Grafana | raspi |
 | `private-cloud` | OpenCloud, Paperless-ngx | dungeon |
 | `homelab-engineering` | This shared Claude config: guard hook, hosts policy, shared skills and agents, environment setup | – |
 | `renovate` | Renovate runs and shared Renovate config for the repos above | – |

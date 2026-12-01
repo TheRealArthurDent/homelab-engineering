@@ -104,7 +104,7 @@ flowchart TB
 - **New host from scratch**: infrastructure's `ansible/README.md`, "Set up a host": bootstrap, certificate, stack
   (restores its state), Pi-hole, then each app stack (restores its volumes).
 - **Cross-repo changes**: a new app, secret, volume or web UI needs infrastructure first (secret, vhost, SAN, Pi-hole
-  record, `stack_backup_stacks`), merged and rolled out before the app PR. See the
+  record, `resticprofile_backup_stacks`), merged and rolled out before the app PR. See the
   [`cross-repo-changes`](claude/skills/cross-repo-changes/SKILL.md) skill.
 - **CI**: each deploy repo runs pytest, Molecule and `ansible-lint --strict` on every PR; required checks are in
   `.github/rulesets/`, applied with `github-settings.sh`.

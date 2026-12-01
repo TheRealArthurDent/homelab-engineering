@@ -62,7 +62,7 @@ It must answer with "Blocked by guard.py". If it doesn't, the session didn't loa
    Until step 5 it is the only guard in local WSL sessions started in infrastructure.
 4. Rename the last uses of the old name `testbed` in private-cloud (inventory, CLAUDE.md, README, guard) to `testbench`.
 5. Once the shared guard has run for a while: in each repo, replace `.claude/hooks/guard.py`, its settings entries and
-   `test_guard_hook.py` with a pointer to this repo, and delete `ansible-role` from infrastructure. One PR per repo.
+   `test_guard_hook.py` with a pointer to this repo. One PR per repo.
 6. Replace each repo's `scripts/github-settings.sh` with this repo's `github/github-settings.sh` (the copies differ
    only in their default `REPO`). Renovate runs as a GitHub App and needs no collaborator entry. The
    repos' `test_repo_settings.py` check for their own script and need adjusting in the same PR.
