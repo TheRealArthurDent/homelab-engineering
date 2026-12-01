@@ -38,10 +38,14 @@ if production:
     PROD = r"(" + "|".join(rf"\b{x}\b" for x in names + addresses) + r")"
     PROD_LABEL = " or ".join(production)
     TEST_HOST = next(iter(test), "testbench")
+    # The test host by name or address, and the host itself by its local names (Claude runs on testbench too)
+    test_names = [re.escape(n) for n in test] + [re.escape(h["address"]) for h in test.values()]
+    TEST = r"(" + "|".join(rf"\b{x}\b" for x in test_names + ["localhost", r"127\.\d+\.\d+\.\d+"]) + r"|::1)"
 else:
     PROD = r"(.)"  # unknown policy: treat every target as production
     PROD_LABEL = "production (hosts.json missing or broken)"
     TEST_HOST = "testbench"
+    TEST = PROD
 
 # -f, --force, or -f among combined short flags (-Af); not --force-with-lease.
 FORCE = r"\s(-[a-zA-Z]*f[a-zA-Z]*|--force)(?=\s|$)"
@@ -70,6 +74,10 @@ if tool == "Bash":
     # 1. Production: the user runs everything against production hosts.
     if re.search(runs(r"(?:ssh|scp|rsync|sftp)"), cmd) and re.search(PROD, cmd):
         block(f"direct access to {PROD_LABEL} (production). Hand the user the command instead.")
+    # The test host only through Ansible: a shell there is root without a playbook, and Claude on testbench holds a
+    # key for it.
+    if re.search(runs(r"(?:ssh|scp|rsync|sftp)"), cmd) and re.search(TEST, cmd):
+        block(f"direct access to {TEST_HOST}. Use ansible-playbook --limit {TEST_HOST}, or hand the user the command.")
     if re.search(runs(r"ansible(?:-playbook)?"), cmd):
         if not re.search(r"(--limit|-l)[ =]", cmd):
             block(f"ansible without --limit. Use --limit {TEST_HOST}.")
