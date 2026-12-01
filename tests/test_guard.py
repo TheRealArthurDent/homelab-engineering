@@ -45,6 +45,16 @@ BLOCKED_COMMANDS = [
     "cd ansible && ../.venv/bin/ansible-playbook deploy.yaml",
     "ansible raspi -m ping",
     "ansible dungeon -m ping",
+    # The test host: through Ansible only (--limit testbench), never a shell of its own. Claude on testbench holds
+    # an ssh key for it, and a plain ssh would be root there without a playbook.
+    "ssh -p 4242 testuser@192.168.1.7",
+    "ssh testuser@testbench 'sudo reboot'",
+    "scp x.tar testuser@testbench:",
+    "rsync -a setup/ testuser@192.168.1.7:setup/",
+    "sftp -P 4242 testuser@testbench",
+    # On testbench itself: the same host by another name
+    "ssh -p 4242 testuser@localhost",
+    "ssh -p 4242 testuser@127.0.0.1 sudo id",
     # main branch
     "git push origin main",
     "git push origin HEAD:main",
@@ -85,7 +95,9 @@ ALLOWED_COMMANDS = [
     "pytest tests/test_limit_guard.py",
     ".venv/bin/pytest tests",
     "docker compose config --quiet",
-    "ssh -p 4242 testuser@192.168.1.7",
+    "ssh -T git@github.com",
+    "ssh-keygen -t ed25519 -f /tmp/key -N ''",
+    "grep -n testbench ansible/inventory/hosts.yaml",
     "grep -n ssh ansible/inventory/hosts.yaml | grep raspi",
     "grep -n dungeon ansible/inventory/hosts.yaml",
     "cat deploy.sh",
