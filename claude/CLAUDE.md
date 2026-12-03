@@ -44,3 +44,7 @@ ask the user to run it.
 - Skills shared by all repos live in homelab-engineering (`ansible-role`, `cross-repo-changes`); repo-specific skills
   stay in the repo's `.claude/skills/`.
 - When the same file or rule is copied into several repos and they drift, say so instead of fixing only one copy.
+- Container images come from Docker Hub whenever the image is published there, or else from another registry that
+  gives Renovate a release timestamp; ghcr.io and the like only for images that exist nowhere else. Without a
+  timestamp, the shared preset's `minimumReleaseAge` can't hold an update back (see the `renovate` repo's README).
+  Self-built images (e.g. the IKEA firmware downloader) are the exception: no `minimumReleaseAge` for them.
