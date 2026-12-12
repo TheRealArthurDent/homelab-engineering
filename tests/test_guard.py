@@ -52,6 +52,11 @@ BLOCKED_COMMANDS = [
     "scp x.tar testuser@testbench:",
     "rsync -a setup/ testuser@192.168.1.7:setup/",
     "sftp -P 4242 testuser@testbench",
+    # deepthought, the PC for local LLMs, is a test host like testbench: Ansible only
+    "ssh -p 4243 marvin@192.168.1.8",
+    "ssh marvin@deepthought 'sudo reboot'",
+    "scp model.gguf marvin@deepthought:",
+    "rsync -a models/ marvin@192.168.1.8:models/",
     # On testbench itself: the same host by another name
     "ssh -p 4242 testuser@localhost",
     "ssh -p 4242 testuser@127.0.0.1 sudo id",
@@ -88,6 +93,8 @@ ALLOWED_COMMANDS = [
     "ansible-playbook bootstrap.yaml --limit testbench --check --diff",
     "cd ansible && ansible-playbook deploy.yaml --limit testbench --check --diff",
     "bin/with-keepass ansible-playbook bootstrap.yaml --limit testbench",
+    "ansible-playbook bootstrap.yaml --limit deepthought --check --diff",
+    "bin/with-keepass ansible-playbook secrets.yaml --limit deepthought",
     "ANSIBLE_ROLES_PATH=roles ansible-playbook -i localhost, --syntax-check --limit localhost converge.yaml",
     ".venv/bin/ansible-lint --strict ansible/",
     "cd ansible && ../.venv/bin/molecule test",
